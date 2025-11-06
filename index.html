@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Nilai Mahasiswa</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      margin-bottom: 30px;
+      animation: slideDown 0.5s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .table-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    th {
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #e0e0e0;
+      transition: background 0.3s ease;
+    }
+
+    tbody tr:hover {
+      background: #f5f5f5;
+    }
+
+    td {
+      padding: 15px;
+    }
+
+    .grade {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .grade-A { background: #4caf50; color: white; }
+    .grade-B { background: #2196f3; color: white; }
+    .grade-C { background: #ff9800; color: white; }
+    .grade-D { background: #ff5722; color: white; }
+    .grade-E { background: #f44336; color: white; }
+
+    .btn-delete {
+      background: #f44336;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn-delete:hover {
+      background: #d32f2f;
+    }
+
+    footer {
+      text-align: center;
+      color: white;
+      margin-top: 30px;
+      font-size: 0.9rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #667eea;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .form-card, .table-card {
+        padding: 20px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📘 Aplikasi Nilai Mahasiswa</h1>
+
+    <form id="form-nilai" class="form-card">
+      <div class="form-row">
+        <input type="text" id="nim" placeholder="NIM" required>
+        <input type="text" id="nama" placeholder="Nama Lengkap" required>
+      </div>
+
+      <div class="form-row">
+        <input type="number" id="tugas" placeholder="Nilai Tugas (0-100)" min="0" max="100" required>
+        <input type="number" id="uts" placeholder="Nilai UTS (0-100)" min="0" max="100" required>
+        <input type="number" id="uas" placeholder="Nilai UAS (0-100)" min="0" max="100" required>
+      </div>
+
+      <button type="submit" class="btn-primary">💾 Simpan Data</button>
+    </form>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Tugas</th>
+            <th>UTS</th>
+            <th>UAS</th>
+            <th>Nilai Akhir</th>
+            <th>Grade</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <tr class="loading">
+            <td colspan="8">Memuat data...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Aplikasi Nilai Mahasiswa | Dibuat dengan ❤️</p>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    // Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAtyLjZpMPscNCDxEdHBu3A7wf_3gc-o3M",
+      authDomain: "aplikasi-nilai-mahasiswa-4572a.firebaseapp.com",
+      projectId: "aplikasi-nilai-mahasiswa-4572a",
+      storageBucket: "aplikasi-nilai-mahasiswa-4572a.firebasestorage.app",
+      messagingSenderId: "103565379527",
+      appId: "1:103565379527:web:245924965d431fe2dfbbe2",
+      measurementId: "G-B5245N8N3D"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const mahasiswaRef = collection(db, "mahasiswa");
+
+    function calculateFinalGrade(tugas, uts, uas) {
+      return (tugas * 0.3) + (uts * 0.35) + (uas * 0.35);
+    }
+
+    function getGrade(finalScore) {
+      if (finalScore >= 85) return 'A';
+      if (finalScore >= 70) return 'B';
+      if (finalScore >= 60) return 'C';
+      if (finalScore >= 50) return 'D';
+      return 'E';
+    }
+
+    function renderTable(students) {
+      const tbody = document.getElementById('table-body');
+      
+      if (students.length === 0) {
+        tbody.innerHTML = '<tr class="empty-state"><td colspan="8">Belum ada data mahasiswa. Silakan tambahkan data baru.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = students.map((student) => {
+        const finalScore = calculateFinalGrade(student.tugas, student.uts, student.uas);
+        const grade = getGrade(finalScore);
+        
+        return `
+          <tr>
+            <td>${student.nim}</td>
+            <td>${student.nama}</td>
+            <td>${student.tugas}</td>
+            <td>${student.uts}</td>
+            <td>${student.uas}</td>
+            <td>${finalScore.toFixed(2)}</td>
+            <td><span class="grade grade-${grade}">${grade}</span></td>
+            <td><button class="btn-delete" data-id="${student.id}">🗑️ Hapus</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      // Add event listeners to delete buttons
+      document.querySelectorAll('.btn-delete').forEach(btn => {
+        btn.addEventListener('click', () => deleteStudent(btn.dataset.id));
+      });
+    }
+
+    async function deleteStudent(id) {
+      if (confirm('Yakin ingin menghapus data ini?')) {
+        try {
+          await deleteDoc(doc(db, "mahasiswa", id));
+          alert('Data berhasil dihapus!');
+        } catch (error) {
+          console.error("Error deleting document: ", error);
+          alert('Gagal menghapus data!');
+        }
+      }
+    }
+
+    // Real-time listener - otomatis update data
+    onSnapshot(mahasiswaRef, (snapshot) => {
+      const students = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+      renderTable(students);
+    }, (error) => {
+      console.error("Error listening to data: ", error);
+      document.getElementById('table-body').innerHTML = 
+        '<tr class="empty-state"><td colspan="8">Error memuat data. Silakan refresh halaman.</td></tr>';
+    });
+
+    document.getElementById('form-nilai').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const student = {
+        nim: document.getElementById('nim').value,
+        nama: document.getElementById('nama').value,
+        tugas: parseFloat(document.getElementById('tugas').value),
+        uts: parseFloat(document.getElementById('uts').value),
+        uas: parseFloat(document.getElementById('uas').value),
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        await addDoc(mahasiswaRef, student);
+        alert('Data berhasil disimpan!');
+        this.reset();
+        // Data akan otomatis muncul karena onSnapshot listener
+      } catch (error) {
+        console.error("Error adding document: ", error);
+        alert('Gagal menyimpan data!');
+      }
+    });
+  </script>
+</body>
+</html>
